@@ -84,13 +84,16 @@ Then add (or merge) this block into `~/.claude/settings.json`:
 
 ### Requirements
 
-- `bash`, `jq` (for parsing the JSON Claude Code pipes on stdin)
-- `git` (optional; only used when inside a repo)
+- `bash` (4+) and `jq` — `jq` is required and the script logs `statusline: jq required` to stderr if missing
+- `git` — optional; only used when inside a repo
+- `hostname` — present by default on Linux and macOS
 - A terminal with 256-color ANSI support
+
+The script always exits `0`, even on errors. A statusline that crashes blanks Claude Code's UI, so unrecoverable failures degrade to a partial line rather than breaking the prompt.
 
 ### Customization
 
-Colors live in the `C_*` variables at the top of the script. The context-window cap is `max=200000`; raise it if your model has a larger window. Drop any segment by deleting its `add` line near the bottom.
+Colors live in the `C_*` variables at the top of the script. The context-window cap is `max=200000` (tuned for current Anthropic models); adjust it if your context window differs. Drop any segment by deleting its `add` line near the bottom of the script.
 
 ## Using These Settings
 
