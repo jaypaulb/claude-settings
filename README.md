@@ -48,6 +48,53 @@ This repository provides two versions of the settings file:
 
 The JSONC version is helpful when you want to understand and customize the settings, while the regular JSON version is cleaner for production use.
 
+It also ships an optional **`statusline.sh`** — a status line script for Claude Code. See [Status Line](#status-line) below.
+
+## Status Line
+
+`statusline.sh` is a Bash script for Claude Code's `statusLine.command` hook. It renders a single line above Claude Code's permission/system messages with:
+
+- 🖥  hostname (prefixed `ssh:` when `$SSH_CONNECTION`/`$SSH_TTY`/`$SSH_CLIENT` are set — useful when working across multiple machines)
+- 📁 current working directory (home-tilded)
+- 🌿 git branch (only inside a repo)
+- 🤖 model display name (e.g. `Opus 4.7`)
+- 📦 Claude Code version
+- 🎨 active output style
+- a 10-segment bar + percentage of **context remaining**, computed from `transcript_path` — green ≥40%, yellow 20–40%, red <20%
+
+### Install
+
+```bash
+# Copy into your Claude config directory
+cp statusline.sh ~/.claude/statusline.sh
+chmod +x ~/.claude/statusline.sh
+```
+
+Then add (or merge) this block into `~/.claude/settings.json`:
+
+```json
+{
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh",
+    "padding": 0
+  }
+}
+```
+
+### Requirements
+
+- `bash` (4+) and `jq` — `jq` is required and the script logs `statusline: jq required` to stderr if missing
+- `git` — optional; only used when inside a repo
+- `hostname` — present by default on Linux and macOS
+- A terminal with 256-color ANSI support
+
+The script always exits `0`, even on errors. A statusline that crashes blanks Claude Code's UI, so unrecoverable failures degrade to a partial line rather than breaking the prompt.
+
+### Customization
+
+Colors live in the `C_*` variables at the top of the script. The context-window cap is `max=200000` (tuned for current Anthropic models); adjust it if your context window differs. Drop any segment by deleting its `add` line near the bottom of the script.
+
 ## Using These Settings
 
 ### Option 1: As Team/Project Settings
