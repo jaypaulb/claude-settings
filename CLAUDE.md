@@ -1,10 +1,6 @@
-# CLAUDE.md
+# claude-settings
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## Repository Purpose
-
-This repository contains comprehensive permission settings for Claude Code. The main file is `settings.json` which defines allowed and denied operations for Claude Code sessions.
+Comprehensive permission settings for Claude Code. The main file is `settings.json` which defines allowed and denied operations for Claude Code sessions.
 
 ## Key Architecture
 
